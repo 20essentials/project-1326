@@ -1,0 +1,58 @@
+<section class='am-background'>
+  <svg viewBox='0 0 1000 1000' class='am-svg'>
+    {
+      Array.from({ length: 21 }, (_, i) => (
+        <path
+          style={`--i: ${i}`}
+          d='
+          M500,650
+          C500,500 700,500 700,650
+          C700,800 500,900 500,900
+          C500,900 300,800 300,650
+          C300,500 500,500 500,650
+          Z
+        '
+        />
+      ))
+    }
+  </svg>
+</section>
+
+<style>
+  .am-background {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background-color: #000;
+  }
+
+  .am-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  path {
+    fill: none;
+    stroke: rgb(184, 80, 61);
+    stroke-width: 16;
+    transform-origin: center 60%;
+    animation: move 10s linear infinite;
+    animation-delay: calc(var(--i) * -0.5s);
+  }
+
+  @keyframes move {
+    0% {
+      transform: translateY(-30%) scale(0);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-30%) scale(2);
+      opacity: 0;
+    }
+  }
+</style>
